@@ -150,7 +150,7 @@ def main(argv=None):
            "calibration_curve": calibration_curve(valuer, m, sp), "abstain": abstain_study(m, sp, valuer),
            "showcase": showcase(m, sp, valuer)}
     lat = latency(m, sp, valuer)
-    out = Path(a.out); out.mkdir(exist_ok=True)
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     (out / "report.json").write_text(json.dumps(rep, indent=2, sort_keys=True))
     (out / "latency.json").write_text(json.dumps(lat, indent=2, sort_keys=True))   # timing kept apart: non-deterministic
     write_html(rep, lat, out / "report.html")

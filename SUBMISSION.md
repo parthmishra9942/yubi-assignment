@@ -52,4 +52,5 @@ At 10× scale: (a) brute-force kNN is O(n_train) per query, so move to an ANN in
 Tool: Claude (Anthropic) for scaffolding, code and tests.
 1. **Wrong expectation, caught by a test.** AI-written test asserted 33 days for 30/360 US from 28-Feb-2026 to 31-Mar-2026. The engine returned 30. Tracing the rule order showed the engine was right: the last-February rule sets d1=30, which then forces d2 from 31 to 30. Test corrected.
 2. **Marginal coverage hid a failure.** The initial plan used plain split conformal, which reports 0.903 overall. Per-bucket diagnostics exposed 0.788 on illiquid bonds, so the design moved to normalised Mondrian calibration, and a test now pins this contrast.
-3. **Dead code.** A generated conditional expression (`... if False else ...`) was left in the pricing path; removed on review.
+3. **Fragile output path.** AI-written `run.py` crashed on a nested `--out` directory (missing `parents=True`); found by running unseen configurations, fixed, regression test added.
+4. **Dead code.** A generated conditional expression (`... if False else ...`) was left in the pricing path; removed on review.

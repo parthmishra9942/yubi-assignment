@@ -114,3 +114,8 @@ def test_pipeline_is_bit_deterministic(tmp_path):
 def test_different_seed_changes_world():
     a, b = build(1500, 1)[0], build(1500, 2)[0]
     assert not np.allclose(a.spread[:50], b.spread[:50])
+
+
+def test_output_dir_may_be_nested_and_missing(tmp_path):
+    run.main(["--n", "1500", "--seed", "3", "--out", str(tmp_path / "x" / "y" / "z")])
+    assert (tmp_path / "x/y/z/report.html").exists()
