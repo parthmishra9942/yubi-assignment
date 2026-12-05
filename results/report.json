@@ -1,0 +1,463 @@
+{
+  "abstain": [
+    {
+      "MAE_abstained": 2.687762064,
+      "MAE_accepted": 0.1260796808,
+      "accept_rate": 0.0545,
+      "coverage_on_accepted": 0.9174311927,
+      "max_width": 1.0
+    },
+    {
+      "MAE_abstained": 2.926307685,
+      "MAE_accepted": 0.2538178547,
+      "accept_rate": 0.1415,
+      "coverage_on_accepted": 0.9187279152,
+      "max_width": 2.0
+    },
+    {
+      "MAE_abstained": 3.449787906,
+      "MAE_accepted": 0.488745107,
+      "accept_rate": 0.3045,
+      "coverage_on_accepted": 0.9064039409,
+      "max_width": 4.0
+    },
+    {
+      "MAE_abstained": 4.51396909,
+      "MAE_accepted": 0.9168625644,
+      "accept_rate": 0.5465,
+      "coverage_on_accepted": 0.8975297347,
+      "max_width": 8.0
+    },
+    {
+      "MAE_abstained": 3.648778361,
+      "MAE_accepted": 2.534218374,
+      "accept_rate": 0.9875,
+      "coverage_on_accepted": 0.8956962025,
+      "max_width": "none"
+    }
+  ],
+  "calibration_curve": [
+    {
+      "empirical": 0.977,
+      "nominal": 0.98
+    },
+    {
+      "empirical": 0.9605,
+      "nominal": 0.96
+    },
+    {
+      "empirical": 0.944,
+      "nominal": 0.94
+    },
+    {
+      "empirical": 0.9215,
+      "nominal": 0.92
+    },
+    {
+      "empirical": 0.895,
+      "nominal": 0.9
+    },
+    {
+      "empirical": 0.874,
+      "nominal": 0.88
+    },
+    {
+      "empirical": 0.856,
+      "nominal": 0.86
+    },
+    {
+      "empirical": 0.841,
+      "nominal": 0.84
+    },
+    {
+      "empirical": 0.824,
+      "nominal": 0.82
+    },
+    {
+      "empirical": 0.801,
+      "nominal": 0.8
+    },
+    {
+      "empirical": 0.781,
+      "nominal": 0.78
+    },
+    {
+      "empirical": 0.766,
+      "nominal": 0.76
+    },
+    {
+      "empirical": 0.7425,
+      "nominal": 0.74
+    },
+    {
+      "empirical": 0.719,
+      "nominal": 0.72
+    },
+    {
+      "empirical": 0.695,
+      "nominal": 0.7
+    },
+    {
+      "empirical": 0.6755,
+      "nominal": 0.68
+    },
+    {
+      "empirical": 0.659,
+      "nominal": 0.66
+    },
+    {
+      "empirical": 0.638,
+      "nominal": 0.64
+    },
+    {
+      "empirical": 0.6205,
+      "nominal": 0.62
+    },
+    {
+      "empirical": 0.6005,
+      "nominal": 0.6
+    },
+    {
+      "empirical": 0.576,
+      "nominal": 0.58
+    },
+    {
+      "empirical": 0.56,
+      "nominal": 0.56
+    },
+    {
+      "empirical": 0.543,
+      "nominal": 0.54
+    },
+    {
+      "empirical": 0.5225,
+      "nominal": 0.52
+    },
+    {
+      "empirical": 0.4995,
+      "nominal": 0.5
+    }
+  ],
+  "coverage": {
+    "A_plain_split_conformal": {
+      "0.05": {
+        "avg_price_width": 14.36986599,
+        "by_bucket": {
+          "illiquid": 0.8871794872,
+          "liquid": 0.9948096886,
+          "mid": 0.9653524492
+        },
+        "illiquid_shift": 0.8871794872,
+        "n_illiquid": 585,
+        "nominal": 0.95,
+        "overall": 0.951
+      },
+      "0.1": {
+        "avg_price_width": 10.72154573,
+        "by_bucket": {
+          "illiquid": 0.788034188,
+          "liquid": 0.9844290657,
+          "mid": 0.9271206691
+        },
+        "illiquid_shift": 0.788034188,
+        "n_illiquid": 585,
+        "nominal": 0.9,
+        "overall": 0.903
+      },
+      "0.2": {
+        "avg_price_width": 7.290975892,
+        "by_bucket": {
+          "illiquid": 0.6222222222,
+          "liquid": 0.9429065744,
+          "mid": 0.8100358423
+        },
+        "illiquid_shift": 0.6222222222,
+        "n_illiquid": 585,
+        "nominal": 0.8,
+        "overall": 0.7935
+      }
+    },
+    "B_normalised": {
+      "0.05": {
+        "avg_price_width": 13.42576683,
+        "by_bucket": {
+          "illiquid": 0.9401709402,
+          "liquid": 0.9619377163,
+          "mid": 0.9498207885
+        },
+        "illiquid_shift": 0.9401709402,
+        "n_illiquid": 585,
+        "nominal": 0.95,
+        "overall": 0.9505
+      },
+      "0.1": {
+        "avg_price_width": 10.6330678,
+        "by_bucket": {
+          "illiquid": 0.8735042735,
+          "liquid": 0.9342560554,
+          "mid": 0.8924731183
+        },
+        "illiquid_shift": 0.8735042735,
+        "n_illiquid": 585,
+        "nominal": 0.9,
+        "overall": 0.899
+      },
+      "0.2": {
+        "avg_price_width": 7.702614945,
+        "by_bucket": {
+          "illiquid": 0.7641025641,
+          "liquid": 0.8460207612,
+          "mid": 0.7885304659
+        },
+        "illiquid_shift": 0.7641025641,
+        "n_illiquid": 585,
+        "nominal": 0.8,
+        "overall": 0.798
+      }
+    },
+    "C_normalised_mondrian": {
+      "0.05": {
+        "avg_price_width": 13.57764398,
+        "by_bucket": {
+          "illiquid": 0.9538461538,
+          "liquid": 0.9480968858,
+          "mid": 0.9534050179
+        },
+        "illiquid_shift": 0.9538461538,
+        "n_illiquid": 585,
+        "nominal": 0.95,
+        "overall": 0.952
+      },
+      "0.1": {
+        "avg_price_width": 10.88886648,
+        "by_bucket": {
+          "illiquid": 0.8837606838,
+          "liquid": 0.892733564,
+          "mid": 0.9044205496
+        },
+        "illiquid_shift": 0.8837606838,
+        "n_illiquid": 585,
+        "nominal": 0.9,
+        "overall": 0.895
+      },
+      "0.2": {
+        "avg_price_width": 7.941536484,
+        "by_bucket": {
+          "illiquid": 0.7948717949,
+          "liquid": 0.8096885813,
+          "mid": 0.7992831541
+        },
+        "illiquid_shift": 0.7948717949,
+        "n_illiquid": 585,
+        "nominal": 0.8,
+        "overall": 0.801
+      }
+    }
+  },
+  "env": {
+    "n_bonds": 8000,
+    "numpy": "2.5.4",
+    "ridge_lambda": 1e-06,
+    "scipy": "1.18.1",
+    "seed": 7,
+    "settle": "2026-06-30",
+    "split": [
+      4000,
+      2000,
+      2000
+    ],
+    "support_dist_max": 2.053550289
+  },
+  "exchangeability": [
+    {
+      "bucket": "illiquid",
+      "mc_std_err": 0.0008278066856,
+      "mean_coverage": 0.9009719864,
+      "n_cal": 588,
+      "theory_hi": 0.9016977929,
+      "theory_lo": 0.9
+    },
+    {
+      "bucket": "mid",
+      "mc_std_err": 0.0007698905932,
+      "mean_coverage": 0.9002494062,
+      "n_cal": 842,
+      "theory_hi": 0.9011862396,
+      "theory_lo": 0.9
+    },
+    {
+      "bucket": "liquid",
+      "mc_std_err": 0.0009049493079,
+      "mean_coverage": 0.9017587719,
+      "n_cal": 569,
+      "theory_hi": 0.901754386,
+      "theory_lo": 0.9
+    }
+  ],
+  "point": {
+    "baseline_rating_sector_MAE": 3.40538116,
+    "baseline_spread_MAE_bps": 78.57156676,
+    "model_price_MAE": 2.548150374,
+    "model_spread_MAE_bps": 55.47574607
+  },
+  "shift": [
+    {
+      "A_plain_split_conformal": 0.9343,
+      "B_normalised": 0.9061925,
+      "C_normalised_mondrian": 0.8981975,
+      "illiquid_share": 0.1
+    },
+    {
+      "A_plain_split_conformal": 0.90179,
+      "B_normalised": 0.89872,
+      "C_normalised_mondrian": 0.89471,
+      "illiquid_share": 0.3
+    },
+    {
+      "A_plain_split_conformal": 0.8541525,
+      "B_normalised": 0.889125,
+      "C_normalised_mondrian": 0.8911825,
+      "illiquid_share": 0.6
+    },
+    {
+      "A_plain_split_conformal": 0.80425,
+      "B_normalised": 0.87701,
+      "C_normalised_mondrian": 0.8850825,
+      "illiquid_share": 0.9
+    }
+  ],
+  "showcase": [
+    {
+      "abstain": false,
+      "comparables": [
+        "BBB Infrastructure 8.0y @ 241bps",
+        "BBB Infrastructure 6.9y @ 246bps",
+        "BBB Infrastructure 6.6y @ 236bps"
+      ],
+      "coupon": 0.0975,
+      "drivers": [
+        {
+          "feature": "rating",
+          "spread_factor": 1.1283
+        },
+        {
+          "feature": "illiquidity",
+          "spread_factor": 0.8867
+        },
+        {
+          "feature": "sector:Infrastructure",
+          "spread_factor": 0.9311
+        },
+        {
+          "feature": "log_tenor",
+          "spread_factor": 1.045
+        }
+      ],
+      "hi": 100.3353218,
+      "label": "BBB Infrastructure 7.8y, liquidity 0.85",
+      "lo": 96.45097743,
+      "price": 98.51483204,
+      "reason": "",
+      "spread_bps": 234.9361461,
+      "true_price": 99.76978106
+    },
+    {
+      "abstain": false,
+      "comparables": [
+        "BB Manufacturing 1.1y @ 349bps",
+        "BB Manufacturing 1.2y @ 413bps",
+        "BB Manufacturing 1.2y @ 311bps"
+      ],
+      "coupon": 0.11,
+      "drivers": [
+        {
+          "feature": "rating",
+          "spread_factor": 1.6821
+        },
+        {
+          "feature": "log_tenor",
+          "spread_factor": 0.625
+        },
+        {
+          "feature": "sector:Manufacturing",
+          "spread_factor": 1.1477
+        },
+        {
+          "feature": "rating^2",
+          "spread_factor": 1.1193
+        }
+      ],
+      "hi": 101.2295397,
+      "label": "BB Manufacturing 1.0y, liquidity 0.23",
+      "lo": 97.74438842,
+      "price": 99.84504433,
+      "reason": "",
+      "spread_bps": 381.3962194,
+      "true_price": 99.83301758
+    },
+    {
+      "abstain": true,
+      "comparables": [
+        "B Utilities 10.6y @ 644bps",
+        "B Utilities 9.4y @ 626bps",
+        "B Utilities 7.2y @ 686bps"
+      ],
+      "coupon": 0.1475,
+      "drivers": [
+        {
+          "feature": "rating",
+          "spread_factor": 2.5077
+        },
+        {
+          "feature": "rating^2",
+          "spread_factor": 1.312
+        },
+        {
+          "feature": "illiquidity",
+          "spread_factor": 0.8883
+        },
+        {
+          "feature": "log_tenor",
+          "spread_factor": 1.0913
+        }
+      ],
+      "hi": 102.9393126,
+      "label": "B Utilities 9.2y, liquidity 0.84",
+      "lo": 90.5144635,
+      "price": 96.96585528,
+      "reason": "interval_too_wide",
+      "spread_bps": 739.0673271,
+      "true_price": 88.16448874
+    },
+    {
+      "abstain": true,
+      "comparables": [],
+      "coupon": 0.16,
+      "drivers": [
+        {
+          "feature": "rating",
+          "spread_factor": 3.7385
+        },
+        {
+          "feature": "rating^2",
+          "spread_factor": 1.593
+        },
+        {
+          "feature": "log_tenor",
+          "spread_factor": 1.459
+        },
+        {
+          "feature": "illiquidity",
+          "spread_factor": 1.1765
+        }
+      ],
+      "hi": 71.39791725,
+      "label": "CCC RealEstate 29.0y, liquidity 0.02, issue size INR 2 cr (out of distribution)",
+      "lo": 20.2849979,
+      "price": 40.66836906,
+      "reason": "out_of_support",
+      "spread_bps": 2863.829262,
+      "true_price": null
+    }
+  ]
+}

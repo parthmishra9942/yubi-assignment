@@ -1,4 +1,4 @@
-"""One-command pipeline: python -m yubi_p2.run  ->  results/report.{json,md,html}"""
+"""One-command pipeline: python -m yubi_p2.run  ->  results/report.{json,html} + results/latency.json"""
 from __future__ import annotations
 import argparse, json, platform, time
 from datetime import date, timedelta
@@ -9,11 +9,12 @@ import scipy
 
 from .bond import Bond, cashflows
 from .curve import Leg
-from .model import bucket
+from .model import BUCKETS, bucket, conformal_quantile
 from .pipeline import build, features, fit_valuer, target
 from .report import write_html
 from .synth import RATINGS, SECTORS, Market
 from .valuation import DEFAULT_MAX_WIDTH, value_one
+from .value import _drivers
 
 ALPHAS = (0.2, 0.1, 0.05)
 
@@ -84,6 +85,53 @@ def abstain_study(m, sp, valuer):
     return out
 
 
+def shift_study(m, sp, methods, alpha=0.1, mixes=(0.1, 0.3, 0.6, 0.9), reps=200):
+    """Covariate shift in the liquidity mix: resample the test set so a share `mix` is illiquid.
+    Mondrian coverage holds per bucket, so it must survive ANY reweighting of buckets; pooled methods need not."""
+    te = sp.te
+    X, y, b = features(m, te), target(m, te), bucket(m.liq[te])
+    hits = {k: (lambda p: (y >= p.lo) & (y <= p.hi))(v.predict(X, m.liq[te], alpha)) for k, v in methods.items()}
+    rng = np.random.default_rng(10_007)
+    pools = [np.flatnonzero(b == i) for i in range(len(BUCKETS))]
+    base = np.array([len(pools[1]), len(pools[2])], float) / (len(pools[1]) + len(pools[2]))
+    out = []
+    for mix in mixes:
+        w = np.array([mix, *(1 - mix) * base])
+        cov = {k: [] for k in methods}
+        for _ in range(reps):
+            cnt = rng.multinomial(len(te), w)
+            idx = np.concatenate([rng.choice(pools[i], c, replace=True) for i, c in enumerate(cnt)])
+            for k in methods:
+                cov[k].append(hits[k][idx].mean())
+        out.append({"illiquid_share": mix, **{k: float(np.mean(v)) for k, v in cov.items()}})
+    return out
+
+
+def exchangeability_check(valuer, m, sp, alpha=0.1, reps=400):
+    """Empirical check of the finite-sample theorem. Mean and scale are fitted on TRAIN only, so calibration and
+    test scores are exchangeable; re-drawing the cal/test split many times, mean coverage in every bucket must lie
+    in [1 - alpha, 1 - alpha + 1/(n_cal + 1)] (up to Monte-Carlo error)."""
+    pool = np.concatenate([sp.cal, sp.te])
+    X, y = features(m, pool), target(m, pool)
+    s = np.abs(y - valuer.mean.predict(X)) / valuer._sigma(X)
+    b = bucket(m.liq[pool])
+    rng = np.random.default_rng(20_011)
+    out = []
+    for i, name in enumerate(BUCKETS):
+        si = s[b == i]
+        n_cal = len(si) // 2
+        cov = []
+        for _ in range(reps):
+            perm = rng.permutation(len(si))
+            q = conformal_quantile(np.sort(si[perm[:n_cal]]), alpha)
+            cov.append(np.mean(si[perm[n_cal:]] <= q))
+        cov = np.array(cov)
+        out.append({"bucket": name, "n_cal": int(n_cal), "mean_coverage": float(cov.mean()),
+                    "mc_std_err": float(cov.std(ddof=1) / np.sqrt(reps)),
+                    "theory_lo": 1 - alpha, "theory_hi": 1 - alpha + 1 / (n_cal + 1)})
+    return out
+
+
 def latency(m, sp, valuer, reps=2000):
     te = sp.te
     X, L = features(m, te), m.liq[te]
@@ -119,6 +167,7 @@ def showcase(m, sp, valuer):
         cards.append({"label": f"{RATINGS[m.rating[i]]} {SECTORS[m.sector[i]]} {m.tenor[i]:.1f}y, liquidity {m.liq[i]:.2f}",
                       "coupon": m.bonds[i].coupon, "price": v.price, "lo": v.lo, "hi": v.hi, "spread_bps": v.spread_bps,
                       "abstain": v.abstain, "reason": v.reason, "true_price": m.true_price(i),
+                      "drivers": _drivers(valuer, features(m, np.array([i]))),
                       "comparables": [f"{RATINGS[m.rating[sp.tr[c]]]} {SECTORS[m.sector[sp.tr[c]]]} {m.tenor[sp.tr[c]]:.1f}y @ {m.spread[sp.tr[c]]*1e4:.0f}bps" for c in v.comparables]})
     # out-of-distribution: 29y CCC with a tiny issue size
     b = Bond(m.settle + timedelta(days=int(29 * 365.25)), 0.16, 2, "30/360")
@@ -128,8 +177,24 @@ def showcase(m, sp, valuer):
     v = value_one(po, 0, leg, valuer.d_max)
     cards.append({"label": "CCC RealEstate 29.0y, liquidity 0.02, issue size INR 2 cr (out of distribution)", "coupon": 0.16,
                   "price": v.price, "lo": v.lo, "hi": v.hi, "spread_bps": v.spread_bps, "abstain": v.abstain,
-                  "reason": v.reason, "true_price": None, "comparables": []})
+                  "reason": v.reason, "true_price": None, "drivers": _drivers(valuer, X), "comparables": []})
     return cards
+
+
+def _stable(o, sig=10):
+    """Round floats to `sig` significant digits: last-ulp BLAS differences across CPUs/OSes vanish,
+    so report.json is byte-identical across machines, not just across runs."""
+    if isinstance(o, float):
+        return o if not np.isfinite(o) else float(f"{o:.{sig}g}")
+    if isinstance(o, dict):
+        return {k: _stable(v, sig) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_stable(v, sig) for v in o]
+    return o
+
+
+def write_json(obj, path):
+    path.write_text(json.dumps(_stable(obj), indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
 
 
 def main(argv=None):
@@ -144,18 +209,20 @@ def main(argv=None):
                "B_normalised": fit_valuer(m, sp, scale=True, mondrian=False),
                "C_normalised_mondrian": valuer}
     rep = {"env": {"seed": a.seed, "n_bonds": a.n, "split": [len(sp.tr), len(sp.cal), len(sp.te)],
-                   "python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__,
+                   "numpy": np.__version__, "scipy": scipy.__version__,
                    "settle": m.settle.isoformat(), "ridge_lambda": valuer.lam, "support_dist_max": valuer.d_max},
            "point": point_metrics(m, sp, valuer), "coverage": coverage_table(m, sp, methods),
            "calibration_curve": calibration_curve(valuer, m, sp), "abstain": abstain_study(m, sp, valuer),
-           "showcase": showcase(m, sp, valuer)}
-    lat = latency(m, sp, valuer)
+           "showcase": showcase(m, sp, valuer), "shift": shift_study(m, sp, methods),
+           "exchangeability": exchangeability_check(valuer, m, sp)}
+    lat = latency(m, sp, valuer) | {"python": platform.python_version(), "platform": platform.platform(terse=True)}
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    (out / "report.json").write_text(json.dumps(rep, indent=2, sort_keys=True))
-    (out / "latency.json").write_text(json.dumps(lat, indent=2, sort_keys=True))   # timing kept apart: non-deterministic
-    write_html(rep, lat, out / "report.html")
+    write_json(rep, out / "report.json")
+    write_json(lat, out / "latency.json")   # timing kept apart: non-deterministic
+    rob = out / "robustness.json"
+    write_html(_stable(rep), lat, out / "report.html", json.loads(rob.read_text()) if rob.exists() else None)
     c = rep["coverage"]["C_normalised_mondrian"]["0.1"]
-    print(f"done in {time.time() - t0:.1f}s | 90% coverage overall {c['overall']:.3f}, illiquid shift {c['illiquid_shift']:.3f} | "
+    print(f"done in {time.time() - t0:.1f}s | 90% coverage overall {c['overall']:.3f}, illiquid bucket {c['by_bucket']['illiquid']:.3f} | "
           f"price MAE {rep['point']['model_price_MAE']:.3f} vs baseline {rep['point']['baseline_rating_sector_MAE']:.3f} | "
           f"p99 {lat['single_us_p99']:.0f}us, {lat['batch_per_sec']:.0f}/s")
 

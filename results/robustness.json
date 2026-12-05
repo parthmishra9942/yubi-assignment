@@ -1,0 +1,393 @@
+{
+  "alpha": 0.1,
+  "markets": [
+    {
+      "MAE_abstained": 3.541032518,
+      "MAE_accepted": 0.4452394802,
+      "accept_rate": 0.3066666667,
+      "coverage": 0.8973333333,
+      "coverage_illiquid": 0.9158415842,
+      "coverage_liquid": 0.8913043478,
+      "coverage_mid": 0.8899371069,
+      "coverage_on_accepted": 0.9086956522,
+      "n": 3000,
+      "plain_coverage_illiquid": 0.8366336634,
+      "seed": 21
+    },
+    {
+      "MAE_abstained": 3.625523309,
+      "MAE_accepted": 0.5310019179,
+      "accept_rate": 0.3686690224,
+      "coverage": 0.8951707892,
+      "coverage_illiquid": 0.8971193416,
+      "coverage_liquid": 0.9227799228,
+      "coverage_mid": 0.8731988473,
+      "coverage_on_accepted": 0.8658146965,
+      "n": 3396,
+      "plain_coverage_illiquid": 0.7530864198,
+      "seed": 22
+    },
+    {
+      "MAE_abstained": 3.252700103,
+      "MAE_accepted": 0.4666531141,
+      "accept_rate": 0.3259493671,
+      "coverage": 0.8997890295,
+      "coverage_illiquid": 0.9136690647,
+      "coverage_liquid": 0.8795620438,
+      "coverage_mid": 0.904040404,
+      "coverage_on_accepted": 0.8996763754,
+      "n": 3792,
+      "plain_coverage_illiquid": 0.7877697842,
+      "seed": 23
+    },
+    {
+      "MAE_abstained": 3.339799482,
+      "MAE_accepted": 0.4489571623,
+      "accept_rate": 0.3256924546,
+      "coverage": 0.9159503343,
+      "coverage_illiquid": 0.9081632653,
+      "coverage_liquid": 0.9118541033,
+      "coverage_mid": 0.9245283019,
+      "coverage_on_accepted": 0.9090909091,
+      "n": 4188,
+      "plain_coverage_illiquid": 0.8265306122,
+      "seed": 24
+    },
+    {
+      "MAE_abstained": 3.635541154,
+      "MAE_accepted": 0.5306583768,
+      "accept_rate": 0.3263525305,
+      "coverage": 0.8979057592,
+      "coverage_illiquid": 0.897515528,
+      "coverage_liquid": 0.9003322259,
+      "coverage_mid": 0.896749522,
+      "coverage_on_accepted": 0.8689839572,
+      "n": 4583,
+      "plain_coverage_illiquid": 0.7857142857,
+      "seed": 25
+    },
+    {
+      "MAE_abstained": 3.470390233,
+      "MAE_accepted": 0.4535392929,
+      "accept_rate": 0.3068273092,
+      "coverage": 0.9212851406,
+      "coverage_illiquid": 0.9551820728,
+      "coverage_liquid": 0.9204545455,
+      "coverage_mid": 0.8992537313,
+      "coverage_on_accepted": 0.9267015707,
+      "n": 4979,
+      "plain_coverage_illiquid": 0.8151260504,
+      "seed": 26
+    },
+    {
+      "MAE_abstained": 3.72938328,
+      "MAE_accepted": 0.4801757107,
+      "accept_rate": 0.3080357143,
+      "coverage": 0.8973214286,
+      "coverage_illiquid": 0.9322916667,
+      "coverage_liquid": 0.9128329298,
+      "coverage_mid": 0.8610603291,
+      "coverage_on_accepted": 0.9251207729,
+      "n": 5375,
+      "plain_coverage_illiquid": 0.84375,
+      "seed": 27
+    },
+    {
+      "MAE_abstained": 3.45234152,
+      "MAE_accepted": 0.4823243421,
+      "accept_rate": 0.3035343035,
+      "coverage": 0.9140679141,
+      "coverage_illiquid": 0.9113636364,
+      "coverage_liquid": 0.9122807018,
+      "coverage_mid": 0.917218543,
+      "coverage_on_accepted": 0.9086757991,
+      "n": 5771,
+      "plain_coverage_illiquid": 0.7909090909,
+      "seed": 28
+    },
+    {
+      "MAE_abstained": 3.601719862,
+      "MAE_accepted": 0.4826030863,
+      "accept_rate": 0.3404669261,
+      "coverage": 0.9014267185,
+      "coverage_illiquid": 0.8639455782,
+      "coverage_liquid": 0.8903508772,
+      "coverage_mid": 0.9348837209,
+      "coverage_on_accepted": 0.9161904762,
+      "n": 6167,
+      "plain_coverage_illiquid": 0.7755102041,
+      "seed": 29
+    },
+    {
+      "MAE_abstained": 3.42729275,
+      "MAE_accepted": 0.4508768911,
+      "accept_rate": 0.2858013406,
+      "coverage": 0.9092017063,
+      "coverage_illiquid": 0.8997995992,
+      "coverage_liquid": 0.91507431,
+      "coverage_mid": 0.912071535,
+      "coverage_on_accepted": 0.9253731343,
+      "n": 6562,
+      "plain_coverage_illiquid": 0.8096192385,
+      "seed": 30
+    },
+    {
+      "MAE_abstained": 3.566181234,
+      "MAE_accepted": 0.4706357444,
+      "accept_rate": 0.3206896552,
+      "coverage": 0.9103448276,
+      "coverage_illiquid": 0.899047619,
+      "coverage_liquid": 0.9332023576,
+      "coverage_mid": 0.902266289,
+      "coverage_on_accepted": 0.9265232975,
+      "n": 6958,
+      "plain_coverage_illiquid": 0.7866666667,
+      "seed": 31
+    },
+    {
+      "MAE_abstained": 3.444491761,
+      "MAE_accepted": 0.4750709094,
+      "accept_rate": 0.3175638934,
+      "coverage": 0.8999456226,
+      "coverage_illiquid": 0.9288461538,
+      "coverage_liquid": 0.8902877698,
+      "coverage_mid": 0.8872870249,
+      "coverage_on_accepted": 0.897260274,
+      "n": 7354,
+      "plain_coverage_illiquid": 0.7826923077,
+      "seed": 32
+    },
+    {
+      "MAE_abstained": 3.307711052,
+      "MAE_accepted": 0.4738234784,
+      "accept_rate": 0.3245614035,
+      "coverage": 0.9138286894,
+      "coverage_illiquid": 0.9217391304,
+      "coverage_liquid": 0.9206896552,
+      "coverage_mid": 0.9029374202,
+      "coverage_on_accepted": 0.9236883943,
+      "n": 7750,
+      "plain_coverage_illiquid": 0.812173913,
+      "seed": 33
+    },
+    {
+      "MAE_abstained": 3.731816882,
+      "MAE_accepted": 0.4934242235,
+      "accept_rate": 0.3352970054,
+      "coverage": 0.8885616102,
+      "coverage_illiquid": 0.8961038961,
+      "coverage_liquid": 0.9112227806,
+      "coverage_mid": 0.8665048544,
+      "coverage_on_accepted": 0.8989751098,
+      "n": 8146,
+      "plain_coverage_illiquid": 0.7873376623,
+      "seed": 34
+    },
+    {
+      "MAE_abstained": 3.474497047,
+      "MAE_accepted": 0.4823453549,
+      "accept_rate": 0.34082397,
+      "coverage": 0.9087078652,
+      "coverage_illiquid": 0.9044481054,
+      "coverage_liquid": 0.930408472,
+      "coverage_mid": 0.8951612903,
+      "coverage_on_accepted": 0.9217032967,
+      "n": 8542,
+      "plain_coverage_illiquid": 0.7808896211,
+      "seed": 35
+    },
+    {
+      "MAE_abstained": 3.908611149,
+      "MAE_accepted": 0.5192264681,
+      "accept_rate": 0.3284116331,
+      "coverage": 0.8872483221,
+      "coverage_illiquid": 0.8962962963,
+      "coverage_liquid": 0.8694214876,
+      "coverage_mid": 0.8921465969,
+      "coverage_on_accepted": 0.8882833787,
+      "n": 8938,
+      "plain_coverage_illiquid": 0.7540740741,
+      "seed": 36
+    },
+    {
+      "MAE_abstained": 3.636326248,
+      "MAE_accepted": 0.5047894312,
+      "accept_rate": 0.3324764353,
+      "coverage": 0.8886032562,
+      "coverage_illiquid": 0.8632352941,
+      "coverage_liquid": 0.8914616498,
+      "coverage_mid": 0.9044652129,
+      "coverage_on_accepted": 0.9020618557,
+      "n": 9333,
+      "plain_coverage_illiquid": 0.7720588235,
+      "seed": 37
+    },
+    {
+      "MAE_abstained": 3.599741067,
+      "MAE_accepted": 0.4673415608,
+      "accept_rate": 0.3292231813,
+      "coverage": 0.9046444718,
+      "coverage_illiquid": 0.9083665339,
+      "coverage_liquid": 0.8882681564,
+      "coverage_mid": 0.9139004149,
+      "coverage_on_accepted": 0.9088639201,
+      "n": 9729,
+      "plain_coverage_illiquid": 0.796812749,
+      "seed": 38
+    },
+    {
+      "MAE_abstained": 3.62490123,
+      "MAE_accepted": 0.5178169647,
+      "accept_rate": 0.3301737757,
+      "coverage": 0.8890205371,
+      "coverage_illiquid": 0.890227577,
+      "coverage_liquid": 0.8952380952,
+      "coverage_mid": 0.8838095238,
+      "coverage_on_accepted": 0.9007177033,
+      "n": 10125,
+      "plain_coverage_illiquid": 0.7483266399,
+      "seed": 39
+    },
+    {
+      "MAE_abstained": 3.520908414,
+      "MAE_accepted": 0.4919231891,
+      "accept_rate": 0.3462561764,
+      "coverage": 0.8931965032,
+      "coverage_illiquid": 0.9102209945,
+      "coverage_liquid": 0.8826597132,
+      "coverage_mid": 0.8894736842,
+      "coverage_on_accepted": 0.8858397366,
+      "n": 10521,
+      "plain_coverage_illiquid": 0.7817679558,
+      "seed": 40
+    },
+    {
+      "MAE_abstained": 3.394064206,
+      "MAE_accepted": 0.4822425754,
+      "accept_rate": 0.3377289377,
+      "coverage": 0.8956043956,
+      "coverage_illiquid": 0.9037758831,
+      "coverage_liquid": 0.9064102564,
+      "coverage_mid": 0.8821966342,
+      "coverage_on_accepted": 0.9121475054,
+      "n": 10917,
+      "plain_coverage_illiquid": 0.7710109622,
+      "seed": 41
+    },
+    {
+      "MAE_abstained": 3.638383321,
+      "MAE_accepted": 0.5645138017,
+      "accept_rate": 0.3493635078,
+      "coverage": 0.8974540311,
+      "coverage_illiquid": 0.8959810875,
+      "coverage_liquid": 0.8947976879,
+      "coverage_mid": 0.9006266786,
+      "coverage_on_accepted": 0.8917004049,
+      "n": 11312,
+      "plain_coverage_illiquid": 0.8120567376,
+      "seed": 42
+    },
+    {
+      "MAE_abstained": 3.583112282,
+      "MAE_accepted": 0.4993959406,
+      "accept_rate": 0.3170481722,
+      "coverage": 0.9057055005,
+      "coverage_illiquid": 0.896073903,
+      "coverage_liquid": 0.9,
+      "coverage_mid": 0.9159397304,
+      "coverage_on_accepted": 0.9073275862,
+      "n": 11708,
+      "plain_coverage_illiquid": 0.7678983834,
+      "seed": 43
+    },
+    {
+      "MAE_abstained": 3.77977562,
+      "MAE_accepted": 0.4654377589,
+      "accept_rate": 0.2997356246,
+      "coverage": 0.9041639128,
+      "coverage_illiquid": 0.8930957684,
+      "coverage_liquid": 0.9301014656,
+      "coverage_mid": 0.893634166,
+      "coverage_on_accepted": 0.9206174201,
+      "n": 12104,
+      "plain_coverage_illiquid": 0.7594654788,
+      "seed": 44
+    },
+    {
+      "MAE_abstained": 3.438282472,
+      "MAE_accepted": 0.4577302042,
+      "accept_rate": 0.31552,
+      "coverage": 0.90592,
+      "coverage_illiquid": 0.909190372,
+      "coverage_liquid": 0.8881431767,
+      "coverage_mid": 0.9157175399,
+      "coverage_on_accepted": 0.9117647059,
+      "n": 12500,
+      "plain_coverage_illiquid": 0.7899343545,
+      "seed": 45
+    }
+  ],
+  "max_width": 4.0,
+  "summary": {
+    "MAE_abstained": {
+      "max": 3.908611149,
+      "mean": 3.548981128,
+      "median": 3.566181234,
+      "min": 3.252700103
+    },
+    "MAE_accepted": {
+      "max": 0.5645138017,
+      "mean": 0.4855098792,
+      "median": 0.4822425754,
+      "min": 0.4452394802
+    },
+    "accept_rate": {
+      "max": 0.3686690224,
+      "mean": 0.3249147603,
+      "median": 0.3259493671,
+      "min": 0.2858013406
+    },
+    "coverage": {
+      "max": 0.9212851406,
+      "mean": 0.901696068,
+      "median": 0.8999456226,
+      "min": 0.8872483221
+    },
+    "coverage_illiquid": {
+      "max": 0.9551820728,
+      "mean": 0.9044615981,
+      "median": 0.9037758831,
+      "min": 0.8632352941
+    },
+    "coverage_liquid": {
+      "max": 0.9332023576,
+      "mean": 0.9035655493,
+      "median": 0.9003322259,
+      "min": 0.8694214876
+    },
+    "coverage_mid": {
+      "max": 0.9348837209,
+      "mean": 0.8983603641,
+      "median": 0.8992537313,
+      "min": 0.8610603291
+    },
+    "coverage_on_accepted": {
+      "max": 0.9267015707,
+      "mean": 0.9060719173,
+      "median": 0.9086956522,
+      "min": 0.8658146965
+    },
+    "markets": 25,
+    "n_range": [
+      3000,
+      12500
+    ],
+    "plain_coverage_illiquid": {
+      "max": 0.84375,
+      "mean": 0.7891126272,
+      "median": 0.7866666667,
+      "min": 0.7483266399
+    },
+    "worst_bucket_coverage": 0.8610603291
+  }
+}

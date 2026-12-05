@@ -11,6 +11,10 @@ from math import ceil
 import numpy as np
 
 LIQ_EDGES = (0.35, 0.65)
+BUCKETS = ("illiquid", "mid", "liquid")
+FEATURES = ("rating", "rating^2", "log_tenor", "rating*log_tenor", "illiquidity", "illiquidity*rating",
+            "log_issue_size", "sector:Infrastructure", "sector:NBFC", "sector:RealEstate",
+            "sector:Utilities", "sector:Manufacturing")
 
 
 def design(rating, sector, tenor, liq, size) -> np.ndarray:
@@ -31,8 +35,12 @@ class Ridge:
     def predict(self, X):
         return ((X - self.mu) / self.sd) @ self.w + self.ym
 
+    def contributions(self, X):
+        """Exact additive decomposition: predict(X) == ym + contributions(X).sum(1)."""
+        return ((X - self.mu) / self.sd) * self.w
 
-def _cv_lambda(X, y, grid=(1e-4, 1e-3, 1e-2, 1e-1, 1.0), k=5):
+
+def _cv_lambda(X, y, grid=(0.0, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0), k=5):
     fold = np.arange(len(y)) % k
     best = (np.inf, None, None)
     for lam in grid:
@@ -86,8 +94,9 @@ class SpreadValuer:
         mu = self.mean.predict(X_cal)
         scores = np.abs(y_cal - mu) / self._sigma(X_cal)
         b = bucket(liq_cal) if self.mondrian else np.zeros(len(y_cal), int)
-        self.scores = {int(i): np.sort(scores[b == i]) for i in np.unique(b)}
-        self.pooled = np.sort(scores)
+        nb = len(BUCKETS) if self.mondrian else 1
+        # an empty bucket keeps an empty score set -> infinite quantile -> abstain (never a silent pooled fallback)
+        self.scores = {i: np.sort(scores[b == i]) for i in range(nb)}
         # kNN support geometry
         self.zm, self.zs = X_tr.mean(0), X_tr.std(0) + 1e-12
         self.Z_tr = (X_tr - self.zm) / self.zs
@@ -113,7 +122,7 @@ class SpreadValuer:
 
     def quantile_multiplier(self, liq, alpha: float) -> np.ndarray:
         b = bucket(liq) if self.mondrian else np.zeros(len(liq), int)
-        cache = {i: conformal_quantile(self.scores.get(i, self.pooled), alpha) for i in np.unique(b)}
+        cache = {i: conformal_quantile(self.scores.get(int(i), np.empty(0)), alpha) for i in np.unique(b)}
         return np.array([cache[i] for i in b])
 
     def predict(self, X, liq, alpha: float = 0.1) -> Prediction:

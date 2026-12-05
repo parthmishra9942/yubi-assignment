@@ -10,11 +10,6 @@ from yubi_p2.valuation import value_one
 ALPHA = 0.1
 
 
-@pytest.fixture(scope="module")
-def world():
-    return build(4000, seed=11)
-
-
 def test_conformal_quantile_finite_sample_rule():
     s = np.arange(1.0, 10.0)                       # n = 9
     assert conformal_quantile(s, 0.1) == 9.0       # ceil(10*0.9) = 9 -> max score

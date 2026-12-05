@@ -1,0 +1,9 @@
+{
+  "batch_n": 2000,
+  "batch_per_sec": 10149.67729,
+  "platform": "Windows-11",
+  "python": "3.12.0",
+  "single_us_p50": 153.349989,
+  "single_us_p95": 422.229986,
+  "single_us_p99": 611.9490025
+}
