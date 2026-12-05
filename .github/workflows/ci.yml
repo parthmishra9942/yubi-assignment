@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    name: Docker build · tests · one-command run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image (pinned base + requirements.lock)
+        run: docker build -t yubi-p2 .
+
+      - name: Test suite inside the container
+        run: docker run --rm yubi-p2 python -m pytest -q
+
+      - name: One-command run (must finish well under 3 minutes)
+        run: |
+          mkdir -p ci-results
+          start=$(date +%s)
+          docker run --rm -v "$PWD/ci-results:/app/results" yubi-p2
+          echo "end-to-end wall time: $(( $(date +%s) - start )) s"
+
+      - name: Determinism across machines (byte-identical report.json)
+        run: cmp ci-results/report.json results/report.json && echo "report.json identical to the committed one"
+
+  native:
+    name: Native Python 3.12 (make test · make run)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.lock
+      - run: make test
+      - run: make run
