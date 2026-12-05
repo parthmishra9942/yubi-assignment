@@ -2,7 +2,7 @@
 **Candidate Name:** Parth Mishra
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10539
 **GitHub Repository Link:** https://github.com/parthmishra9942/yubi-assignment
-**Target Commit Hash:** [SHA]
+**Target Commit Hash:** `772e51abf9564791f6496a031f431fb16423b282` (code and results; later commits touch only this header)
 
 ## 1. Problem Definition
 An illiquid bond has no reliable quote. The engine must output a price with an interval whose coverage is provable, and refuse to price when the evidence is thin. "Provable" has to hold where it matters: for the *illiquid* bonds themselves, not just on average over a book dominated by liquid ones.
