@@ -1,7 +1,11 @@
 # Problem 2 – Illiquid Asset Valuation & Uncertainty Calibration
+
 **Candidate Name:** Parth Mishra
+
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10539
+
 **GitHub Repository Link:** https://github.com/parthmishra9942/yubi-assignment
+
 **Target Commit Hash:** `772e51abf9564791f6496a031f431fb16423b282` (code and results; later commits touch only SUBMISSION.md)
 
 ## 1. Problem Definition
@@ -17,7 +21,7 @@ Trade-offs: modelling *spread over a curve* rather than price transfers across t
 
 ## 3. User Interface Design (applicable: CLI + HTML report)
 - **CLI** (`yubi_p2.value`): one bond in, JSON out. Invalid input is rejected with every problem listed. An abstention never carries a price field, only an `indicative_mid_not_a_quote` for audit.
-- **Report** (`results/report.html`, self-contained, light/dark): headline KPIs; valuation cards with an interval bar, the realised price and driver chips; refusals shown as **NO QUOTE**; coverage by method and bucket; a covariate-shift chart; the finite-sample theorem check; calibration curve; abstain trade-off; the 25-market study; latency.
+- **Report** (`results/report.html`, self-contained, dark theme): headline KPIs; valuation cards with an interval bar, the realised price and driver chips; refusals shown as **NO QUOTE**; coverage by method and bucket; a covariate-shift chart; the finite-sample theorem check; calibration curve; abstain trade-off; the 25-market study; latency.
 
 ## 4. System Architecture & Technical Approach
 Target y = log z-spread (bps). Mean: ridge, λ by deterministic 5-fold CV over {0, 1e-6, …, 1} (CV error is flat up to 1e-4; the chosen λ is interior, not a grid edge). Scale σ(x): ridge on log|out-of-fold residual|. Conformal score s = |y−μ|/σ, calibrated per liquidity bucket (Mondrian) with the finite-sample quantile ⌈(n+1)(1−α)⌉/n. If that rank exceeds n, or a bucket has no calibration data, the interval is infinite and the engine abstains; it never borrows another bucket's scores. Price is strictly decreasing in spread, so spread-space coverage equals price-space coverage exactly (tested). Support gate: distance to the 5th nearest training bond versus the 99th percentile of leave-one-out distances. Drivers: exp(wⱼ·zⱼ), the exact multiplicative effect of each feature on the median spread versus an average training bond (sums exactly, tested).
@@ -25,6 +29,7 @@ Bond core: EOM-aware schedules, five day counts, street-convention yield, brentq
 
 ## 5. Invariants, Concurrency & Edge Conditions
 Invariants (47 tests incl. Hypothesis properties and regression tests):
+
 - Float engine matches exact `Fraction` arithmetic to 1e-9; par bond prices to 100; YTM and z-spread round-trip to 1e-9.
 - Bootstrapped curve reprices its par instruments to 1 within 1e-12. ACT/ACT ISDA is additive over any date triple; schedules are monotone and end at maturity.
 - The reported z-spread is the spread that reproduces the reported price (to 1e-8).
@@ -56,6 +61,7 @@ At 10× scale: (a) brute-force kNN is O(n_train) per query: use an ANN index (HN
 
 ## 8. AI Assistance Audit Log
 Tool: an AI coding assistant, used for scaffolding, code, tests and review. Every item below was found by a test, a diagnostic or a review, and is pinned by a test.
+
 1. **Wrong expectation, caught by a test.** An AI-written test asserted 33 days for 30/360 US from 28-Feb-2026 to 31-Mar-2026. The engine returned 30, and was right: the last-February rule sets d1=30, forcing d2 31→30. Test corrected.
 2. **Marginal coverage hid a failure.** The initial plan used plain split conformal: 0.903 overall, but 0.788 on illiquid bonds. The design moved to normalised Mondrian calibration; a test pins the contrast.
 3. **Fragile output path.** AI-written `run.py` crashed on a nested `--out` directory; fixed and tested.
