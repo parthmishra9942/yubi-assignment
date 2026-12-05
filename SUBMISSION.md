@@ -1,7 +1,7 @@
 # Problem 2 – Illiquid Asset Valuation & Uncertainty Calibration
 **Candidate Name:** Parth Mishra
-**Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [URL]
+**Institution & Roll Identifier:** VIT Bhopal University | 23BAI10539
+**GitHub Repository Link:** https://github.com/parthmishra9942/yubi-assignment
 **Target Commit Hash:** [SHA]
 
 ## 1. Problem Definition

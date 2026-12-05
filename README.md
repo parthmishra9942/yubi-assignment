@@ -1,5 +1,12 @@
 # Yubi Challenge: Problem 2, Illiquid Asset Valuation & Uncertainty Calibration
 
+**Parth Mishra** · VIT Bhopal University · 23BAI10539 · write-up: [SUBMISSION.md](SUBMISSION.md) ·
+report: [view rendered](https://htmlpreview.github.io/?https://github.com/parthmishra9942/yubi-assignment/blob/main/results/report.html) ([source](results/report.html))
+
+| 90% coverage | worst liquidity bucket | 25 unseen markets | price MAE vs baseline | tests |
+|---|---|---|---|---|
+| 0.895 | 0.884 | 0.887–0.921 (mean 0.902) | 2.55 vs 3.41 pts | 47 passing |
+
 Prices a thinly traded bond as a **point estimate with a calibrated 90% interval**, or **abstains with a reason**
 when it cannot do so reliably. The interval's coverage is a finite-sample theorem (split conformal), held
 **separately in every liquidity bucket** (Mondrian), so it survives any change in how illiquid the book is.
