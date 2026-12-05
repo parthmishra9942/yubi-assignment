@@ -42,7 +42,7 @@ Environment: seed 7, 8,000 synthetic bonds (4,000/2,000/2,000), Python 3.12.3, n
 | Normalised only | 0.899 | 0.874 | 0.874 / 0.894 / 0.934 |
 | Normalised + Mondrian (ours) | 0.895 | 0.885 | 0.885 / 0.904 / 0.891 |
 
-At 95%: 0.952 overall, 0.954 illiquid. Price MAE 2.55 pts versus 3.41 for a rating×sector baseline. Abstain gate (4-pt width): 30% accepted, MAE 0.49 on accepted versus 3.45 on abstained, coverage on accepted 0.906. Latency per valuation: p50 171 µs, p99 280 µs; batch about 20,000 valuations/s.
+At 95%: 0.952 overall, 0.954 illiquid. Price MAE 2.55 pts versus 3.41 for a rating×sector baseline. Abstain gate (4-pt width): 30% accepted, MAE 0.49 on accepted versus 3.45 on abstained, coverage on accepted 0.906. Latency per valuation over 5 runs: p50 162–171 µs, p99 203–280 µs; batch 19,800–22,700 valuations/s (machine dependent).
 
 ## 7. Trade-Off Analysis & Scalability Limits
 Mondrian buckets cost a little width. The guarantee assumes calibration and test bonds are exchangeable within a bucket; a regime change breaks it. Coverage *on accepted* bonds is empirical, not guaranteed, because abstention conditions on width.
