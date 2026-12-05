@@ -2,7 +2,7 @@
 **Candidate Name:** Parth Mishra
 **Institution & Roll Identifier:** VIT Bhopal University | 23BAI10539
 **GitHub Repository Link:** https://github.com/parthmishra9942/yubi-assignment
-**Target Commit Hash:** `772e51abf9564791f6496a031f431fb16423b282` (code and results; later commits touch only this header)
+**Target Commit Hash:** `772e51abf9564791f6496a031f431fb16423b282` (code and results; later commits touch only SUBMISSION.md)
 
 ## 1. Problem Definition
 An illiquid bond has no reliable quote. The engine must output a price with an interval whose coverage is provable, and refuse to price when the evidence is thin. "Provable" has to hold where it matters: for the *illiquid* bonds themselves, not just on average over a book dominated by liquid ones.
@@ -55,7 +55,7 @@ Mondrian buckets cost a little width (10.9 vs 10.7 pts at 90%) in exchange for c
 At 10× scale: (a) brute-force kNN is O(n_train) per query: use an ANN index (HNSW); (b) the per-bond pricing loop bottlenecks batches: vectorise over padded cash-flow matrices; (c) drift: rolling or weighted recalibration per bucket, with an alarm on the score distribution.
 
 ## 8. AI Assistance Audit Log
-Tool: Claude (Anthropic) for scaffolding, code, tests and review. Every item below was found by a test, a diagnostic or a review, and is pinned by a test.
+Tool: an AI coding assistant, used for scaffolding, code, tests and review. Every item below was found by a test, a diagnostic or a review, and is pinned by a test.
 1. **Wrong expectation, caught by a test.** An AI-written test asserted 33 days for 30/360 US from 28-Feb-2026 to 31-Mar-2026. The engine returned 30, and was right: the last-February rule sets d1=30, forcing d2 31→30. Test corrected.
 2. **Marginal coverage hid a failure.** The initial plan used plain split conformal: 0.903 overall, but 0.788 on illiquid bonds. The design moved to normalised Mondrian calibration; a test pins the contrast.
 3. **Fragile output path.** AI-written `run.py` crashed on a nested `--out` directory; fixed and tested.
