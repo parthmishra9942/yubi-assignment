@@ -7,7 +7,7 @@
 ## 1. Problem Definition
 An illiquid bond has no reliable quote. The engine must output a price with an interval whose coverage is provable, and refuse to price when evidence is thin.
 
-## 2. Solution Approach with Use Case
+## 2. Solution Approach with usecase
 1. Analyst supplies a bond (rating, sector, tenor, liquidity, issue size, term sheet).
 2. Engine builds the cash-flow schedule and prices off a bootstrapped benchmark curve.
 3. It predicts the bond's z-spread, widens it to a 90% interval, and converts both to clean prices.
@@ -15,7 +15,7 @@ An illiquid bond has no reliable quote. The engine must output a price with an i
 
 Trade-offs: modelling *spread over a curve* rather than price transfers across tenors and rate regimes. Ridge was chosen over boosted trees for determinism, auditability and numpy-only pinning, at some accuracy cost.
 
-## 3. User Interface
+## 3. User Interface Design (applicable: HTML report)
 `results/report.html`: sample valuation cards (including an abstained, out-of-distribution bond), coverage tables, calibration curve, abstain trade-off table.
 
 ## 4. System Architecture & Technical Approach
@@ -33,7 +33,7 @@ Invariants (27 tests, incl. Hypothesis properties):
 
 Adversarial cases: EOM maturities, last-day-of-February 30/360, 29-year CCC bond with INR 2 cr issue (refused), α too small for the calibration set (refused), covariate shift to illiquid bonds.
 
-## 6. Empirical Benchmarks
+## 6. Empirical Benchmarks & Performance Metrics
 Environment: seed 7, 8,000 synthetic bonds (4,000/2,000/2,000), Python 3.12.3, numpy 2.5.4, scipy 1.18.1, single core. Synthetic realised spreads have noise rising as liquidity falls, with Student-t(5) tails. **Results are on synthetic data and say nothing about real Yubi data.**
 
 | 90% nominal | overall | illiquid bonds | illiquid/mid/liquid |
