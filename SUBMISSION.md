@@ -8,7 +8,7 @@
 
 **GitHub Repository Link:** https://github.com/parthmishra9942/yubi-assignment
 
-**Target Commit Hash:** `6cd419ace2e1daa720daac93e22341173079b481` (code freeze; the only later commit writes this hash here)
+**Target Commit Hash:** `6cd419ace2e1daa720daac93e22341173079b481` (code freeze; later commits change only SUBMISSION.md)
 
 ## 1. Problem Definition
 An illiquid bond has no reliable quote. The engine must return a price with an interval whose coverage is provable, and refuse to price when evidence is thin. The guarantee must hold for the *illiquid* bonds themselves, not just on average over a mostly liquid book.
@@ -29,6 +29,7 @@ Target y = log z-spread. Mean: ridge, λ by 5-fold CV (interior optimum). Scale 
 
 ## 5. Invariants, Concurrency & Edge Conditions
 47 tests (unit, Hypothesis property, regression):
+
 - Exact `Fraction` parity to 1e-9; YTM and z-spread round-trip to 1e-9; curve reprices par instruments to 1e-12.
 - Reported spread reproduces reported price; lo ≤ price ≤ hi; intervals nest across α; train/calibration/test disjoint.
 - Finite-sample theorem checked: over 400 re-drawn splits, mean coverage per bucket lies in [1−α, 1−α+1/(n+1)].
@@ -58,6 +59,7 @@ At 10×: (a) brute-force kNN is O(n) per query: use HNSW; (b) per-bond pricing l
 
 ## 8. AI Assistance Audit Log
 Tool: Claude (Anthropic), via Claude Code, for scaffolding, code, tests and review. Flaws found and fixed, each now pinned by a test:
+
 1. **Unit error.** Generated valuation code exponentiated log-bps then multiplied by 1e4 again, so the report showed spreads like 2,349,035 bps. Diagnosed by rendering the report; fixed; a test requires the reported spread to reproduce the price.
 2. **Wrong test expectation.** A generated test expected 33 days for 30/360 from 28-Feb to 31-Mar; the last-February rule gives 30. The engine was right; the test was corrected.
 3. **Silent fallback.** An empty calibration bucket borrowed pooled scores, voiding the per-bucket guarantee. It now abstains.
