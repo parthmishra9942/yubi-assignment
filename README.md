@@ -6,7 +6,7 @@ Prices a thinly traded bond as **point estimate + calibrated 90% interval**, or 
 
 ```bash
 make run            # or: docker build -t yubi-p2 . && docker run --rm -v $PWD/results:/app/results yubi-p2
-make test           # 27 unit / property / invariant tests (~5 s)
+make test           # 28 unit / property / invariant tests (~5 s)
 ```
 Outputs: `results/report.html` (open in a browser), `results/report.json` (deterministic metrics), `results/latency.json` (timings, machine dependent).
 Options: `python -m yubi_p2.run --n 8000 --seed 7`. Any seed gives a fresh market; nothing is hardcoded.
