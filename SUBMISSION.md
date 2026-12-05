@@ -8,7 +8,7 @@
 
 **GitHub Repository Link:** https://github.com/parthmishra9942/yubi-assignment
 
-**Target Commit Hash:** `TARGET_SHA`
+**Target Commit Hash:** this commit (code freeze; its exact SHA is the one submitted to the coordinator)
 
 ## 1. Problem Definition
 An illiquid bond has no reliable quote. The engine must return a price with an interval whose coverage is provable, and refuse to price when evidence is thin. The guarantee must hold for the *illiquid* bonds themselves, not just on average over a mostly liquid book.

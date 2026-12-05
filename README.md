@@ -2,6 +2,7 @@
 
 > **Yubi Challenge · Problem 2** — a price, a *provable* interval, or a reasoned refusal.
 
+[![CI](https://github.com/parthmishra9942/yubi-assignment/actions/workflows/ci.yml/badge.svg)](https://github.com/parthmishra9942/yubi-assignment/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-e5383b?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Tests](https://img.shields.io/badge/Tests-47%20passing-e5383b?style=for-the-badge&logo=pytest&logoColor=white)](#-verification)
 [![Coverage](https://img.shields.io/badge/90%25%20Coverage-0.895-18181b?style=for-the-badge)](#-results)
@@ -114,6 +115,8 @@ tests/                                                ✅ bond math, uncertainty
   [1−α, 1−α+1/(n+1)].
 - 🔁 **Deterministic**: `report.json` is byte-identical across runs *and* machines (10 significant digits, LF endings),
   checked Linux vs Windows.
+- 🐳 **CI on every push**: GitHub Actions builds the Docker image, runs the tests inside it, times the one-command
+  run and checks `report.json` is byte-identical to the committed one.
 - 🧊 **Clean-room check**: a fresh clone installed only from `requirements.lock` passes every test and regenerates
   the committed report byte for byte.
 
